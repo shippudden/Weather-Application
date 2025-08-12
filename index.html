@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Weather Application</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Box Icon -->
+     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Favicons -->
+     <link rel="shortcut icon" href="./Images/cloud-solid-24.png" type="image/x-icon">
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- Weather Particles Container -->
+        <div id="weather-particles" class="weather-particles"></div>
+        <!-- Loading screen -->
+        <div id="loading" class="loading-container">
+            <!-- Skeleton Header -->
+            <div class="skeleton-header">
+                <div class="skeleton skeleton-title"></div>
+                <div class="skeleton skeleton-subtitle"></div>
+            </div>
+
+            <!-- Skeleton Search Bar -->
+            <div class="skeleton skeleton-search"></div>
+
+            <!-- Skeleton Temperature Toggle -->
+            <div class="skeleton skeleton-toggle"></div>
+
+            <!-- Skeleton Weather Grid -->
+            <div class="skeleton-weather-grid">
+                <!-- Skeleton Main Weather Card -->
+                <div class="skeleton-main-card">
+                    <div class="skeleton-card-header">
+                        <div>
+                            <div class="skeleton skeleton-location"></div>
+                            <div class="skeleton skeleton-date"></div>
+                        </div>
+                        <div>
+                            <div class="skeleton skeleton-temp"></div>
+                            <div class="skeleton skeleton-condition"></div>
+                        </div>
+                    </div>
+
+                    <div class="skeleton skeleton-icon"></div>
+
+                    <div class="skeleton-sun-times">
+                        <div class="skeleton-sun-time">
+                            <div class="skeleton skeleton-sun-label"></div>
+                            <div class="skeleton skeleton-sun-value"></div>
+                        </div>
+                        <div class="skeleton-sun-time">
+                            <div class="skeleton skeleton-sun-label"></div>
+                            <div class="skeleton skeleton-sun-value"></div>
+                        </div>
+                    </div>
+
+                    <div class="skeleton-temp-range">
+                        <div class="skeleton-temp-item">
+                            <div class="skeleton skeleton-temp-label"></div>
+                            <div class="skeleton skeleton-temp-value"></div>
+                        </div>
+                        <div class="skeleton-temp-item">
+                            <div class="skeleton skeleton-temp-label"></div>
+                            <div class="skeleton skeleton-temp-value"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skeleton Weather Details -->
+                <div class="skeleton-details-card">
+                    <div class="skeleton skeleton-details-title"></div>
+                    <div class="skeleton-detail-item">
+                        <div class="skeleton skeleton-detail-label"></div>
+                        <div class="skeleton skeleton-detail-value"></div>
+                    </div>
+                    <div class="skeleton-detail-item">
+                        <div class="skeleton skeleton-detail-label"></div>
+                        <div class="skeleton skeleton-detail-value"></div>
+                    </div>
+                    <div class="skeleton-detail-item">
+                        <div class="skeleton skeleton-detail-label"></div>
+                        <div class="skeleton skeleton-detail-value"></div>
+                    </div>
+                    <div class="skeleton-detail-item">
+                        <div class="skeleton skeleton-detail-label"></div>
+                        <div class="skeleton skeleton-detail-value"></div>
+                    </div>
+                    <div class="skeleton-detail-item">
+                        <div class="skeleton skeleton-detail-label"></div>
+                        <div class="skeleton skeleton-detail-value"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skeleton Forecast Section -->
+            <div class="skeleton-forecast-section">
+                <div class="skeleton skeleton-forecast-title"></div>
+                <div class="skeleton-forecast-grid">
+                    <div class="skeleton-forecast-card">
+                        <div class="skeleton skeleton-forecast-day"></div>
+                        <div class="skeleton skeleton-forecast-icon"></div>
+                        <div class="skeleton skeleton-forecast-condition"></div>
+                        <div class="skeleton skeleton-forecast-temp-high"></div>
+                        <div class="skeleton skeleton-forecast-temp-low"></div>
+                    </div>
+                    <div class="skeleton-forecast-card">
+                        <div class="skeleton skeleton-forecast-day"></div>
+                        <div class="skeleton skeleton-forecast-icon"></div>
+                        <div class="skeleton skeleton-forecast-condition"></div>
+                        <div class="skeleton skeleton-forecast-temp-high"></div>
+                        <div class="skeleton skeleton-forecast-temp-low"></div>
+                    </div>
+                    <div class="skeleton-forecast-card">
+                        <div class="skeleton skeleton-forecast-day"></div>
+                        <div class="skeleton skeleton-forecast-icon"></div>
+                        <div class="skeleton skeleton-forecast-condition"></div>
+                        <div class="skeleton skeleton-forecast-temp-high"></div>
+                        <div class="skeleton skeleton-forecast-temp-low"></div>
+                    </div>
+                    <div class="skeleton-forecast-card">
+                        <div class="skeleton skeleton-forecast-day"></div>
+                        <div class="skeleton skeleton-forecast-icon"></div>
+                        <div class="skeleton skeleton-forecast-condition"></div>
+                        <div class="skeleton skeleton-forecast-temp-high"></div>
+                        <div class="skeleton skeleton-forecast-temp-low"></div>
+                    </div>
+                    <div class="skeleton-forecast-card">
+                        <div class="skeleton skeleton-forecast-day"></div>
+                        <div class="skeleton skeleton-forecast-icon"></div>
+                        <div class="skeleton skeleton-forecast-condition"></div>
+                        <div class="skeleton skeleton-forecast-temp-high"></div>
+                        <div class="skeleton skeleton-forecast-temp-low"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+         <!-- Main content -->
+          <div id="main-content" class="main-content hidden">
+            <div class="container">
+                <!-- Header -->
+                <header class="header">
+                    <h1 class="title">Weather App</h1>
+                    <p class="subtitle">Beautiful weather forcast at your fingertips</p>
+                </header>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <form id="searchForm" class="search-form">
+                        <div class="search-input-container">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                class="search-input"
+                                placeholder="Search for a city..."
+                            >
+                            <button 
+                                type="button" 
+                                id="locationBtn" 
+                                class="location-btn"
+                                title="Use current location"
+                            >
+                                <i class="fas fa-map-marker-alt"></i>
+                            </button>
+
+                            <button type="submit" class="search-btn" id="searchBtn">Search</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Error Message -->
+                 <div id="errorMessage" class="error-message hidden">
+                    <p class="error-text" id="errorText"></p>
+                 </div>
+
+                 <!-- Temperature Unit Toggle -->
+                  <div class="temp-toggle-container">
+                    <div class="temp-toggle">
+                        <button id="celsiusBtn" class="temp-btn active">°C</button>
+                        <button id="fahrenheitBtn" class="temp-btn">°F</button>
+                    </div>
+                  </div>
+            </div>
+
+            <!-- Weather Content -->
+             <div class="weather-content" id="weatherContent">
+                <!-- Current Weather -->
+                 <div class="weather-grid" id="grid">
+
+                    <div class="weather-main-card">
+                        <div class="weather-header">
+                            <div class="location-info">
+                                <div class="location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span id="currentLocation">---</span>
+                                </div>
+                                <p class="date" id="currentDate">---</p>
+                            </div>
+                            <div class="temperature-info">
+                                <p class="current-temperature" id="currentTemp">--°</p>
+                                <p class="current-condition" id="currentCondition">---</p>
+                            </div>
+                        </div>
+
+                        <div class="weather-icon-container">
+                            <div class="weather-icon-bg">
+                                <i id="current-icon" class="weather-icon"></i>
+                            </div>
+                        </div>
+
+                        <div class="sun-times">
+                            <div class="sun-time">
+                                <div class="sun-time-label">
+                                    <i class="fas fa-sun"></i>
+                                    <span>Sunrise</span>
+                                </div>
+                                <p id="sunriseTime" class="sunrise-time">--:--</p>
+                            </div>
+                            <div class="sun-time">
+                                <div class="sun-time-label">
+                                    <i class="fas fa-moon"></i>
+                                    <span>Sunset</span>
+                                </div>
+                                <p id="sunsetTime" class="sunset-time">--:--</p>
+                            </div>
+                        </div>
+
+                        <div class="temp-range">
+                            <div class="temp-high">
+                                <p class="temp-label">High</p>
+                                <p class="temp-value" id="tempHigh">--°</p>
+                            </div>
+                            <div class="temp-low">
+                                <p class="temp-label">Low</p>
+                                <p class="temp-value" id="tempLow">--°</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Details -->
+                    <div class="weather-details">
+                        <h3>Weather Details</h3>
+                        <div class="details-item">
+                            <div class="detail-label">
+                                <i class="fas fa-thermometer-half"></i>
+                                <span>Feels Like</span>
+                            </div>
+                            <span id="feelsLike" class="detail-value">--°</span>
+                        </div>
+                        <div class="details-item">
+                            <div class="detail-label">
+                                <i class="fas fa-tint"></i>
+                                <span>Humidity</span>
+                            </div>
+                            <span id="humidity" class="detail-value">--%</span>
+                        </div>
+                        <div class="details-item">
+                            <div class="detail-label">
+                                <i class="fas fa-wind"></i>
+                                <span>Wind Speed</span>
+                            </div>
+                            <span id="windSpeed" class="detail-value">--km/h</span>
+                        </div>
+                        <div class="details-item">
+                            <div class="detail-label">
+                                <i class="fas fa-gauge-high"></i>
+                                <span>Pressure</span>
+                            </div>
+                            <span id="pressure" class="detail-value">--pa</span>
+                        </div>
+                        <div class="details-item">
+                            <div class="detail-label">
+                                <i class="fas fa-eye"></i>
+                                <span>Visibility</span>
+                            </div>
+                            <span id="visibility" class="detail-value">--km</span>
+                        </div>
+                  </div>
+                 </div>
+             </div>
+
+             <!-- 5-Day Forecast -->
+              <div class="forecast-section">
+                <h2 class="forecast-title">5-Day Forecast</h2>
+                <div class="forecast-container" id="forecastContainer">
+                    <!-- Forecast cards will be generated by JavaScript -->
+                </div>
+              </div>
+          </div>
+    </div>
+    
+
+
+    <script src="script.js"></script>
+</body>
+</html>
